@@ -10,6 +10,11 @@ class MyServer(BaseHTTPRequestHandler):
         with open("./pages/contacts.html", "r", encoding="utf-8") as file:
             return file.read()
 
+    def do_POST(self):
+        length = int(self.headers.get('Content-Length', 0))
+        data = self.rfile.read(length).decode("utf-8")
+        print("POST DATA:", data)
+
     def do_GET(self):
         try:
             if self.path == "/" or self.path == "/contacts":
